@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find My Sorento: answer five quick questions and get a ranked top 3 of Kia Sorento powertrain, seating and drive options. Concept campaign page for an academic project.">
+<meta name="theme-color" content="#05141F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305141F'/%3E%3Cpath d='M14 42l10-18h16l10 18z' fill='none' stroke='%235aaee6' stroke-width='4'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23e0243b'/%3E%3C/svg%3E">
+<title>Find My Sorento</title>
+<style>
+:root{
+  --midnight:#05141F;
+  --ink:#0b1e2c;
+  --blue:#1e5f8e;
+  --red:#BB162B;
+  --red-hot:#e0243b;
+  --accent:#5aaee6;
+  --white:#e1e2e4;
+  --mist:#c9d3da;
+  --grey:#7c8d9b;
+  --line:rgba(255,255,255,.14);
+  --card:rgba(8,26,40,.72);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:var(--midnight);color:var(--white);
+  line-height:1.5;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;filter:blur(5px)}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 500px at 80% 10%,rgba(187,22,43,.2),transparent 60%),
+   radial-gradient(700px 500px at 10% 90%,rgba(40,90,130,.25),transparent 60%);
+  animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2%,2%,0)}}
+main,header,footer{position:relative;z-index:1}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(8px);background:rgba(5,20,31,.55);
+  position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.2em;font-size:15px;text-transform:uppercase}
+.brand span{color:var(--accent)}
+.tag{font-size:12px;color:var(--mist);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+
+.hero{min-height:88vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:30px;padding:60px 5vw 40px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(44px,7vw,92px);line-height:.98;font-weight:900;letter-spacing:-.02em}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--white)}
+.lead{margin:22px 0 32px;max-width:520px;color:var(--mist);font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;padding:16px 30px;
+  font-size:16px;font-weight:700;border-radius:4px;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 0 26px rgba(187,22,43,.5);transition:transform .2s, background .2s, box-shadow .2s}
+.btn:hover{background:var(--red-hot);transform:translateY(-2px);box-shadow:0 0 36px rgba(224,36,59,.7)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sheen 3.2s infinite}
+@keyframes sheen{0%{left:-60%}60%,100%{left:140%}}
+.btn.ghost{background:#282a2c;border:1px solid rgba(255,255,255,.08);box-shadow:none}
+.btn.ghost:hover{background:#34373a;color:#fff;box-shadow:none}
+.btn.ghost::after{display:none}
+
+.stage{position:relative;padding:50px 0 54px;min-width:0}
+#heroCar{position:relative;margin:0 2% 0 4%;transition:transform .2s ease-out}
+.frame{position:relative;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+.frame::before{background:var(--red);animation:slip 5s ease-in-out infinite alternate}
+.frame::after{background:linear-gradient(135deg,rgba(255,255,255,.9),transparent 45%);opacity:.28;animation:slip2 6s ease-in-out infinite alternate}
+@keyframes slip{from{transform:translate(-10px,10px)}to{transform:translate(-28px,28px)}}
+@keyframes slip2{from{transform:translate(8px,-8px)}to{transform:translate(24px,-22px)}}
+.photo{position:relative;z-index:1;aspect-ratio:16/10;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);background:linear-gradient(135deg,#0f2a3d,#05141F);overflow:hidden}
+.photo .deco{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 62%,rgba(30,95,142,.5),transparent 72%),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 24px)}
+.ring2{position:absolute;left:50%;top:54%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);animation:spin2 32s linear infinite}
+@keyframes spin2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.carimg{display:none;position:absolute;z-index:3;left:-9%;width:118%;bottom:-6%;height:auto;pointer-events:none;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6))}
+body.has-img .carimg{display:block}
+.track .mini img{display:none;width:100%;height:auto;transform:scaleX(-1)}
+body.has-img .track .mini img{display:block}
+body.has-img .track .mini svg{display:none}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:8%}
+.photo .fallback svg{width:100%;height:auto}
+.photo .sweep{position:absolute;top:0;bottom:0;width:28%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:sweepx 5.5s ease-in-out infinite}
+@keyframes sweepx{0%{left:-45%}55%,100%{left:140%}}
+body.has-img .photo .fallback{display:none}
+.orbit{position:absolute;pointer-events:none;z-index:2}
+.orbit.o1{width:110px;height:110px;top:-6px;right:0;animation:spin 20s linear infinite}
+.orbit.o2{width:86px;height:86px;bottom:12px;left:-6px;animation:spin 14s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pick{position:absolute;left:4%;bottom:-4px;z-index:3;cursor:pointer;font-size:12.5px;color:var(--mist);border:1px solid var(--line);padding:7px 14px;border-radius:99px;background:rgba(5,20,31,.7);transition:border-color .2s,color .2s}
+.pick:hover{border-color:var(--blue);color:#fff}
+.pick{display:none}
+#bgphoto{position:fixed;inset:-6%;z-index:0;background:var(--car) center 38%/min(1500px,130%) auto no-repeat;opacity:0;filter:blur(11px) saturate(1.05);transition:opacity 1.2s;animation:kbbg 32s ease-in-out infinite alternate}
+body.has-img #bgphoto{opacity:.32}
+@keyframes kbbg{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,1%)}}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,20,31,.5),rgba(5,20,31,.86) 70%,#05141F)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.road{position:absolute;left:-10%;right:-10%;bottom:34px;height:6px;
+  background:repeating-linear-gradient(90deg,var(--mist) 0 40px,transparent 40px 90px);
+  opacity:.55;animation:roadmove .5s linear infinite}
+@keyframes roadmove{to{background-position:-90px 0}}
+.ground{position:absolute;left:-10%;right:-10%;bottom:20px;height:2px;background:linear-gradient(90deg,transparent,var(--white),transparent);opacity:.4}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:0 5vw;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fact{background:rgba(5,20,31,.82);padding:26px 20px;text-align:center}
+.fact b{display:block;font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em}
+.fact b i{font-style:normal;color:var(--accent)}
+.fact span{font-size:13px;color:var(--mist);letter-spacing:.08em;text-transform:uppercase}
+
+section.finder{padding:90px 5vw 60px;max-width:1080px;margin:0 auto;scroll-margin-top:50px}
+.finder h2{font-size:clamp(30px,4.4vw,52px);font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+.finder .sub{color:var(--mist);margin-bottom:34px;max-width:620px}
+
+.track{position:relative;height:58px;margin-bottom:18px}
+.track .rail{position:absolute;left:0;right:0;bottom:8px;height:3px;background:var(--line);border-radius:3px}
+.track .fill{position:absolute;left:0;bottom:8px;height:3px;background:var(--accent);border-radius:3px;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.track .mini{position:absolute;bottom:4px;width:100px;left:0;transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.track .mini svg{width:100%;height:auto}
+.track .flag{position:absolute;right:0;bottom:12px;font-size:12px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
+
+.card{scroll-margin-top:84px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;backdrop-filter:blur(10px);min-height:400px}
+.stepno{color:var(--accent);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.q{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin:8px 0 6px}
+.qsub{color:var(--mist);margin-bottom:26px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.opt{text-align:left;background:rgba(255,255,255,.04);border:1.5px solid var(--line);border-radius:8px;padding:20px;color:#fff;cursor:pointer;
+  font:inherit;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.opt:hover,.opt:focus-visible{transform:translateY(-5px);border-color:var(--blue);background:rgba(30,95,142,.12);outline:none}
+.opt .ic{font-size:30px;display:block;margin-bottom:10px;transition:transform .3s}
+.opt:hover .ic{transform:scale(1.2) rotate(-6deg)}
+.opt strong{display:block;font-size:17px;margin-bottom:4px}
+.opt small{color:var(--mist);font-size:13.5px}
+.opt.picked{border-color:var(--blue);background:rgba(30,95,142,.28)}
+.enter{animation:enter .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.opt{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.opt:nth-child(2){animation-delay:.07s}.opt:nth-child(3){animation-delay:.14s}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.back{background:none;border:0;color:var(--mist);cursor:pointer;margin-top:24px;font:inherit;font-size:14px}
+.back:hover{color:#fff}
+
+.slider-wrap{padding:10px 0 6px}
+.bigprice{font-size:clamp(44px,8vw,84px);font-weight:900;letter-spacing:-.03em}
+.bigprice small{font-size:.32em;color:var(--mist);font-weight:600;margin-left:8px;letter-spacing:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin:26px 0 8px;
+  background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(255,255,255,.18) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:grab;box-shadow:0 0 0 6px rgba(30,95,142,.25)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:grab}
+.scale{display:flex;justify-content:space-between;color:var(--grey);font-size:12px;margin-bottom:24px}
+.hint{font-size:13.5px;color:var(--mist);min-height:22px;margin-bottom:22px}
+
+.result{animation:enter .6s both}
+.rtop{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;margin-bottom:26px}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring .bgc{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .num b{font-size:46px;font-weight:900;line-height:1}
+.ring .num span{font-size:11px;letter-spacing:.18em;color:var(--mist);text-transform:uppercase}
+.rtitle{font-size:clamp(26px,3.6vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.rtitle em{font-style:normal;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px;background:rgba(255,255,255,.05)}
+.why{display:grid;gap:10px;margin:8px 0 26px}
+.why div{display:flex;gap:12px;padding:14px 16px;background:rgba(255,255,255,.05);border-left:3px solid var(--blue);border-radius:4px;font-size:15px;opacity:0;animation:pop .5s forwards}
+.why div:nth-child(1){animation-delay:.5s}.why div:nth-child(2){animation-delay:.7s}.why div:nth-child(3){animation-delay:.9s}.why div:nth-child(4){animation-delay:1.1s}
+.note{background:rgba(90,174,230,.12);border:1px dashed var(--blue);padding:12px 16px;border-radius:6px;font-size:14px;margin-bottom:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:8px}
+.pc{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:18px;opacity:0;animation:pop .55s forwards}
+.pc.first{border-color:var(--blue);background:rgba(30,95,142,.16)}
+.pc .rk{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.pc .pt{font-size:19px;font-weight:800;line-height:1.15}
+.pc .ps{font-size:13px;color:var(--mist);margin:2px 0 12px}
+.pc .pm{height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.pc .pm span{display:block;height:100%;background:var(--accent);transform-origin:left;animation:grow 1.2s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.pc .pp{font-size:13px;margin:6px 0 10px;font-weight:700}
+.pc ul{list-style:none;font-size:13px;color:var(--mist);display:grid;gap:6px}
+.pc li::before{content:"\2713";color:var(--accent);margin-right:8px;font-weight:700}
+.pc li.warn::before{content:"!";color:#ffb347}
+
+form{display:grid;gap:14px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:6px}
+input[type=text],input[type=tel],select{width:100%;padding:14px;border-radius:5px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--blue)}
+select option{color:#000}
+.err{color:#ff8b98;font-size:13px;min-height:18px}
+.thanks{text-align:center;padding:40px 10px}
+.thanks h3{font-size:34px;font-weight:900;margin:14px 0 8px}
+.thanks p{color:var(--mist);max-width:480px;margin:0 auto 20px}
+.check{width:84px;height:84px;margin:0 auto}
+.check circle{stroke:var(--blue);fill:none;stroke-width:5;stroke-dasharray:260;stroke-dashoffset:260;animation:draw .8s .1s forwards}
+.check path{stroke:#fff;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+footer{padding:40px 5vw 60px;color:var(--grey);font-size:12.5px;max-width:980px;margin:0 auto;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:40px}
+  .stage{padding:36px 0 50px;max-width:620px;width:100%}
+  .orbit.o1{width:80px;height:80px}
+  .facts{grid-template-columns:1fr 1fr}
+  .rtop{grid-template-columns:1fr;justify-items:start}
+  .row{grid-template-columns:1fr}
+  .card{padding:22px}
+  .tag{display:none}
+}
+@media(max-width:1100px){
+  .hero{gap:20px;padding:50px 4vw 30px}
+  .facts{margin:0 4vw}
+  section.finder{padding:70px 4vw 50px}
+}
+@media(max-width:720px){
+  header{padding:14px 4vw}
+  .brand{letter-spacing:.12em;font-size:13px}
+  .hero{padding:30px 5vw 20px}
+  .lead{font-size:16px;margin:16px 0 24px}
+  .btn{width:100%;justify-content:center;padding:15px 20px}
+  .facts{margin:0 5vw}
+  .fact{padding:18px 8px}
+  .fact span{font-size:11px;letter-spacing:.05em}
+  section.finder{padding:56px 5vw 40px}
+  .card{padding:18px;min-height:0}
+  .opts{grid-template-columns:1fr}
+  .opt{padding:16px}
+  .ring{width:150px;height:150px}
+  .ring .num b{font-size:36px}
+  .rtop{gap:16px}
+  .top3{grid-template-columns:1fr}
+  .pc{padding:16px}
+  .orbit.o1{width:64px;height:64px}
+  .orbit.o2{width:54px;height:54px}
+  .frame::before{animation-name:slipm}
+  @keyframes slipm{from{transform:translate(-6px,6px)}to{transform:translate(-14px,14px)}}
+  .track .flag{display:none}
+  .track .mini{width:80px}
+  footer{padding:28px 5vw 40px}
+}
+@media(max-width:380px){
+  h1{font-size:40px}
+  .eyebrow{font-size:11px;letter-spacing:.16em}
+  .bigprice{font-size:40px}
+  .pick{font-size:11.5px;padding:6px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bgphoto" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Generic SUV silhouette (concept art, not a model rendering) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="suv" viewBox="0 0 600 200">
+    <path d="M30 146V124q0-16 22-22l78-12q30-34 88-36h170q52 2 84 34l72 10q22 5 22 28v20z" fill="#0f2a3d" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M150 90q26-26 78-28h60v28zM300 62h86q34 4 58 28H300z" fill="#1d4660" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+    <rect x="552" y="112" width="26" height="9" rx="4" fill="#fff"/>
+    <rect x="22" y="112" width="20" height="9" rx="4" fill="#e0243b"/>
+    <path d="M60 134h470" stroke="#fff" stroke-opacity=".25"/>
+    <g>
+      <circle cx="140" cy="148" r="34" fill="#05141F" stroke="#fff" stroke-width="3"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+        <line x1="140" y1="126" x2="140" y2="170"/><line x1="118" y1="148" x2="162" y2="148"/>
+        <line x1="124" y1="132" x2="156" y2="164"/><line x1="156" y1="132" x2="124" y2="164"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 140 148" to="360 140 148" dur=".55s" repeatCount="indefinite"/>
+      </g>
+      <circle cx="140" cy="148" r="6" fill="#e0243b"/>
+    </g>
+    <g>
+      <circle cx="470" cy="148" r="34" fill="#05141F" stroke="#fff" stroke-width="3"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+        <line x1="470" y1="126" x2="470" y2="170"/><line x1="448" y1="148" x2="492" y2="148"/>
+        <line x1="454" y1="132" x2="486" y2="164"/><line x1="486" y1="132" x2="454" y2="164"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 470 148" to="360 470 148" dur=".55s" repeatCount="indefinite"/>
+      </g>
+      <circle cx="470" cy="148" r="6" fill="#e0243b"/>
+    </g>
+  </symbol>
+</svg>
+
+<header>
+  <div class="brand">Find My <span>Sorento</span></div>
+  <div class="tag">Campaign concept · not an official Kia page</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Movement that inspires</div>
+      <h1>Find My<br><em>Sorento</em></h1>
+      <p class="lead">Three rows. India's first Kia hybrid. An AI assistant that talks back. Answer five quick questions and we'll match you to the Sorento that fits your life.</p>
+      <a class="btn" href="#finder">Start the quiz →</a>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="orbit o1" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,88 6,88" fill="none" stroke="#e0243b" stroke-width="3"/><polygon points="50,28 76,74 24,74" fill="rgba(224,36,59,.28)"/></svg>
+      <svg class="orbit o2" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="#1e5f8e"/></svg>
+      <div id="heroCar"><div class="frame"><div class="photo" id="photo">
+        <div class="deco"></div>
+        <svg class="ring2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#5aaee6" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 10"/><circle cx="100" cy="100" r="66" fill="none" stroke="#e0243b" stroke-opacity=".55" stroke-width="1.5"/></svg>
+        <div class="fallback"><svg viewBox="0 0 600 200" role="img" aria-label="Placeholder vehicle illustration"><use href="#suv"/></svg></div>
+        <div class="sweep"></div>
+      </div>
+      <img id="carimg" class="carimg" alt="Kia Sorento HEV">
+      </div></div>
+      <label class="pick" for="imgpick" id="picklabel">📷 Add my Sorento photo</label>
+      <input id="imgpick" type="file" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <div class="facts reveal">
+    <div class="fact"><b data-count="10">0</b><span>Airbags</span></div>
+    <div class="fact"><b>6<i>/</i>7</b><span>Seat layouts</span></div>
+    <div class="fact"><b>₹<span data-count="27.99" data-dec="2">0</span><i>L</i></b><span>Starting ex-showroom*</span></div>
+    <div class="fact"><b>1<i>st</i></b><span>Kia hybrid in India</span></div>
+  </div>
+
+  <section class="finder" id="finder">
+    <h2 class="reveal">Five questions. One match.</h2>
+    <p class="sub reveal">Your answers steer the recommendation: powertrain, seating, drive and budget tier.</p>
+
+    <div class="track" aria-hidden="true">
+      <div class="rail"></div><div class="fill" id="fill"></div>
+      <div class="mini" id="mini"><svg viewBox="0 0 600 200"><use href="#suv"/></svg><img id="minicar" alt=""></div>
+      <div class="flag">Your match</div>
+    </div>
+
+    <div class="card" id="card" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Concept page created for an academic digital marketing assignment (AIDA model, Campaign 2: Interest). It is not an official Kia page and no data entered here is sent anywhere.</p>
+  <p>*Prices are introductory ex-showroom figures reported at the September 2026 launch: diesel from ₹27.99 lakh, hybrid from ₹29.49 lakh, range up to ₹40.39 lakh. They may change, so confirm with a Kia dealer. Mileage figures are ARAI-claimed. AWD is offered on higher-spec variants. The vehicle image was supplied by the project author; credit its original source in your submission.</p>
+</footer>
+
+<script>
+(function(){
+  var CAR_DATA="sorento.webp";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ document.querySelectorAll('svg').forEach(function(s){ if(s.pauseAnimations) s.pauseAnimations(); }); }
+
+  /* ---------- animated background: geometric field ---------- */
+  var bg=document.getElementById('bg'), ctx=bg.getContext('2d');
+  var W=0,H=0,D=1,streaks=[],shapes=[],speed=1,targetSpeed=1,mx=-9999,my=-9999,t=0;
+  function resize(){
+    D=Math.min(window.devicePixelRatio||1,2);
+    W=bg.width=innerWidth*D; H=bg.height=innerHeight*D;
+    streaks=[]; var n=innerWidth<700?24:48; for(var i=0;i<n;i++) streaks.push(mkS(true));
+    shapes=[]; var m=innerWidth<700?9:17; for(var q=0;q<m;q++) shapes.push(mkP());
+  }
+  function mkS(init){
+    return {x:init?Math.random()*W:W+Math.random()*200*D, y:Math.random()*H, len:(60+Math.random()*260)*D,
+            v:2+Math.random()*6, a:.05+Math.random()*.2, red:Math.random()<.2, w:(1+Math.random()*1.4)*D};
+  }
+  function mkP(){
+    var sides=[3,4,6][Math.floor(Math.random()*3)];
+    return {x:Math.random()*W,y:Math.random()*H,r:(24+Math.random()*90)*D,n:sides,a:Math.random()*6.28,
+            va:(Math.random()-.5)*.014,vx:(Math.random()-.5)*.6*D,vy:(Math.random()-.5)*.6*D,
+            red:Math.random()<.35,fill:Math.random()<.3,al:.14+Math.random()*.28};
+  }
+  function poly(p){
+    ctx.beginPath();
+    for(var k2=0;k2<p.n;k2++){
+      var ang=p.a+k2*6.2832/p.n, X=p.x+Math.cos(ang)*p.r, Y=p.y+Math.sin(ang)*p.r;
+      if(k2) ctx.lineTo(X,Y); else ctx.moveTo(X,Y);
+    }
+    ctx.closePath();
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    speed += (targetSpeed-speed)*0.04; t += .01*speed;
+    var i,j2;
+    /* drifting polygons */
+    for(i=0;i<shapes.length;i++){
+      var p=shapes[i];
+      p.a+=p.va*speed*(1+speed*.3); p.x+=p.vx*speed; p.y+=p.vy*speed;
+      var dx=p.x-mx*D, dy=p.y-my*D, dist=Math.sqrt(dx*dx+dy*dy)||1;
+      if(dist<240*D){ p.x+=dx/dist*2.2*D; p.y+=dy/dist*2.2*D; }
+      var mg=p.r*1.5;
+      if(p.x<-mg)p.x=W+mg; if(p.x>W+mg)p.x=-mg; if(p.y<-mg)p.y=H+mg; if(p.y>H+mg)p.y=-mg;
+    }
+    /* links between nearby shapes */
+    ctx.lineWidth=D;
+    for(i=0;i<shapes.length;i++){
+      for(j2=i+1;j2<shapes.length;j2++){
+        var ax=shapes[i].x-shapes[j2].x, ay=shapes[i].y-shapes[j2].y, dd=Math.sqrt(ax*ax+ay*ay), lim=320*D;
+        if(dd<lim){ ctx.strokeStyle='rgba(201,211,218,'+(0.22*(1-dd/lim))+')';
+          ctx.beginPath(); ctx.moveTo(shapes[i].x,shapes[i].y); ctx.lineTo(shapes[j2].x,shapes[j2].y); ctx.stroke(); }
+      }
+    }
+    for(i=0;i<shapes.length;i++){
+      var s2=shapes[i], col=s2.red?'224,36,59':(s2.fill?'90,174,230':'255,255,255');
+      poly(s2); ctx.lineWidth=1.5*D; ctx.strokeStyle='rgba('+col+','+s2.al+')'; ctx.stroke();
+      if(s2.fill){ ctx.fillStyle='rgba('+col+','+(s2.al*.22)+')'; ctx.fill(); }
+    }
+    /* speed streaks */
+    for(i=0;i<streaks.length;i++){
+      var s3=streaks[i];
+      s3.x -= s3.v*speed*(W/1400+.6);
+      if(s3.x+s3.len<0){ streaks[i]=mkS(false); continue; }
+      var g=ctx.createLinearGradient(s3.x,0,s3.x+s3.len,0), cc=s3.red?'224,36,59':'201,211,218';
+      g.addColorStop(0,'rgba('+cc+',0)'); g.addColorStop(1,'rgba('+cc+','+s3.a+')');
+      ctx.strokeStyle=g; ctx.lineWidth=s3.w; ctx.beginPath(); ctx.moveTo(s3.x,s3.y); ctx.lineTo(s3.x+s3.len,s3.y); ctx.stroke();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('resize',resize); resize();
+  if(reduce){ frame(); } else { requestAnimationFrame(frame); }
+  function boost(v,ms){ targetSpeed=v; setTimeout(function(){ targetSpeed=1; }, ms||900); }
+
+  /* ---------- hero photo: tilt with pointer, load image ---------- */
+  var hero=document.getElementById('heroCar');
+  addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    if(reduce) return;
+    var x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+    hero.style.transform='perspective(1000px) rotateY('+(x*10)+'deg) rotateX('+(-y*7)+'deg) translate3d('+(x*18)+'px,'+(y*8)+'px,0)';
+  });
+  function setCar(url){
+    document.documentElement.style.setProperty('--car','url("'+url+'")');
+    document.body.classList.add('has-img');
+    document.getElementById('carimg').src=url;
+    document.getElementById('minicar').src=url;
+    document.getElementById('picklabel').textContent='📷 Change photo';
+  }
+  setCar(CAR_DATA);
+  document.getElementById('imgpick').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(f) setCar(URL.createObjectURL(f));
+  });
+
+  /* ---------- reveal + counters ---------- */
+  function count(el){
+    var to=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||0,10), t0=null, dur=1400;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3);
+      el.textContent=(to*e).toFixed(dec); if(p<1)requestAnimationFrame(step); }
+    if(reduce){ el.textContent=to.toFixed(dec); } else requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(en.target); } });
+  },{threshold:.25});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- quiz ---------- */
+  var steps=[
+    {key:'seats',q:'Who\u2019s riding with you?',sub:'Sorento comes as a 6-seater (second-row captain chairs) or a 7-seater (60:40 bench).',
+     opts:[{v:'six',ic:'🧑‍🤝‍🧑',t:'Up to 4 people',d:'Comfort first, space to stretch out'},
+           {v:'seven',ic:'👨‍👩‍👧‍👦',t:'Big family (5\u20136)',d:'Flexible seating, room for luggage'},
+           {v:'seven',ic:'🚌',t:'Full house (7)',d:'Everyone, plus grandparents'}]},
+    {key:'drive',q:'Where do you drive most?',sub:'Your daily routine decides which powertrain works harder for you.',
+     opts:[{v:'city',ic:'🏙️',t:'City, stop-and-go',d:'Traffic, school runs, short hops'},
+           {v:'mixed',ic:'🛣️',t:'A bit of both',d:'City on weekdays, highway on weekends'},
+           {v:'highway',ic:'🌄',t:'Highway & long hauls',d:'Intercity trips and road trips'}]},
+    {key:'km',q:'How much do you drive a month?',sub:'Roughly is fine.',
+     opts:[{v:'light',ic:'🌿',t:'Under 1,000 km',d:'Light, mostly local use'},
+           {v:'regular',ic:'🚗',t:'1,000\u20132,000 km',d:'A regular driver'},
+           {v:'heavy',ic:'⚡',t:'2,000 km or more',d:'Heavy use, lots of kilometres'}]},
+    {key:'terrain',q:'What are your roads like?',sub:'AWD is offered on higher-spec variants of the Sorento.',
+     opts:[{v:'smooth',ic:'🛤️',t:'Mostly smooth',d:'Good city and highway roads'},
+           {v:'rough',ic:'🌧️',t:'Monsoon & rough patches',d:'Waterlogging, potholes, wet roads'},
+           {v:'hills',ic:'⛰️',t:'Hills & getaways',d:'Ghats, hill stations, unpaved stretches'}]},
+    {key:'budget',q:'What\u2019s your budget?',sub:'Ex-showroom, in lakh. Drag to set your comfort zone.',slider:true}
+  ];
+  var ans={}, cur=0;
+  var card=document.getElementById('card'), fill=document.getElementById('fill'), mini=document.getElementById('mini');
+
+  function progress(n){
+    var pct = n/steps.length;
+    fill.style.width=(pct*100)+'%';
+    var trackW = fill.parentNode.clientWidth;
+    mini.style.left = Math.max(0,(trackW-mini.offsetWidth)*pct)+'px';
+  }
+  function render(){
+    progress(cur);
+    var s=steps[cur];
+    var h='<div class="enter"><div class="stepno">Question '+(cur+1)+' of '+steps.length+'</div><h3 class="q">'+s.q+'</h3><p class="qsub">'+s.sub+'</p>';
+    if(s.slider){
+      h+='<div class="slider-wrap"><div class="bigprice">₹<span id="bv">34</span><small>lakh</small></div>'+
+         '<input type="range" id="bud" min="28" max="40" step="0.5" value="34" aria-label="Budget in lakh rupees">'+
+         '<div class="scale"><span>₹28L</span><span>₹34L</span><span>₹40L+</span></div><div class="hint" id="hint"></div>'+
+         '<button class="btn" id="go">Show my Sorento →</button></div>';
+    } else {
+      h+='<div class="opts">';
+      s.opts.forEach(function(o,i){
+        h+='<button class="opt'+(ans[s.key]===o.v&&ans[s.key+'_i']===i?' picked':'')+'" data-i="'+i+'"><span class="ic">'+o.ic+'</span><strong>'+o.t+'</strong><small>'+o.d+'</small></button>';
+      });
+      h+='</div>';
+    }
+    if(cur>0) h+='<button class="back" id="back">← Back</button>';
+    h+='</div>';
+    card.innerHTML=h;
+    if(s.slider){
+      var r=document.getElementById('bud'), bv=document.getElementById('bv'), hint=document.getElementById('hint');
+      function upd(){
+        var v=parseFloat(r.value); bv.textContent=v%1?v.toFixed(1):v;
+        r.style.setProperty('--p',((v-28)/12*100)+'%');
+        hint.textContent = v<29.5 ? 'Diesel starts at ₹27.99 lakh; the hybrid starts at ₹29.49 lakh.' :
+                           v<36 ? 'A solid range for both powertrains and the 6- or 7-seat layouts.' :
+                                  'Top-spec territory: the full feature list is in reach.';
+        boost(2.6,500);
+      }
+      r.addEventListener('input',upd); upd();
+      document.getElementById('go').onclick=function(){ ans.budget=parseFloat(r.value); result(); };
+    } else {
+      card.querySelectorAll('.opt').forEach(function(b){
+        b.onclick=function(){
+          var i=+b.dataset.i; ans[s.key]=s.opts[i].v; ans[s.key+'_i']=i; b.classList.add('picked');
+          boost(4,1100); cur++; setTimeout(render,260);
+        };
+      });
+    }
+    var bk=document.getElementById('back'); if(bk) bk.onclick=function(){ cur--; render(); };
+  }
+
+  function result(){
+    progress(steps.length); boost(5,1800);
+    var h=0,d=0;
+    if(ans.drive==='city')h+=3; else if(ans.drive==='mixed'){h+=1;d+=1;} else d+=3;
+    if(ans.km==='light')h+=1; else if(ans.km==='heavy')d+=2;
+    var b=ans.budget, si=ans.seats_i, tr=ans.terrain;
+
+    /* score all 8 configurations: powertrain x drive x seating */
+    var cands=[];
+    ['hybrid','diesel'].forEach(function(pw){ [false,true].forEach(function(aw){ ['six','seven'].forEach(function(st){
+      var sc=(pw==='hybrid'?h-d:d-h);
+      sc += st==='six' ? [3,1,-4][si] : [1,3,4][si];
+      sc += aw ? (tr==='hills'?3:(tr==='rough'?2:-1)) : (tr==='hills'?-1:(tr==='rough'?0:2));
+      var start=pw==='hybrid'?29.49:27.99, over=b<start;
+      if(over) sc-=6;
+      if(aw && b<31) sc-=3;
+      cands.push({power:pw,awd:aw,seatKey:st,score:sc,start:start,over:over});
+    });});});
+    cands.sort(function(x,y){ return y.score-x.score; });
+    var top=cands.slice(0,3);
+    var m1=Math.min(97, 88+Math.max(0,top[0].score-top[1].score));
+    top.forEach(function(c,i){ c.match = i===0 ? m1 : Math.max(52, m1-(top[0].score-c.score)*4); });
+
+    function tierFor(c){ var t=b<31?'Entry':(b<36?'Mid':'Top'); if(c.awd&&t==='Entry') t='Mid'; return t; }
+    function seatLabel(k){ return k==='six'?'6-seater (captain chairs)':'7-seater (60:40 bench)'; }
+    function powerName(c){ return c.power==='hybrid'?'Strong Hybrid':'Diesel'; }
+    function lines(c){
+      var l=[];
+      l.push([c.power==='hybrid'
+        ? 'Hybrid suits city and lighter use; claimed '+(c.awd?'17.7':'19.6')+' kmpl (ARAI)'
+        : 'Diesel suits highway and heavy use; lower entry price']);
+      l.push([c.seatKey==='six'
+        ? 'Captain chairs: comfort for up to 4–5 people'
+        : 'Bench layout seats up to seven and folds for luggage']);
+      l.push([c.awd
+        ? (tr==='smooth' ? 'AWD adds cost you may not need on smooth roads' : 'AWD grip for wet, rough or hilly roads')
+        : (tr==='smooth' ? '2WD is plenty for good roads' : '2WD only: less grip on rough or hilly roads')]);
+      if(c.over) l.push(['Starts above your budget','warn']);
+      return l;
+    }
+
+    var best=top[0], power=best.power, awd=best.awd, seats=seatLabel(best.seatKey), tier=tierFor(best), match=best.match;
+    var from=best.start.toFixed(2);
+
+    var why=[];
+    why.push(best.seatKey==='six'
+      ? ['🪑','Captain chairs in row two give your group more room and an easy walk-through to the third row.']
+      : ['👨‍👩‍👧‍👦','The 60:40 split bench seats up to seven and lets you fold for luggage or extra legroom.']);
+    if(power==='hybrid') why.push(['🔋','Your city-heavy or light usage suits the strong hybrid. Claimed ARAI economy is 19.6 kmpl (2WD) or 17.7 kmpl (AWD).']);
+    else why.push(['⛽','Your highway and high-kilometre pattern suits the diesel, which also has the lower starting price at ₹27.99 lakh.']);
+    why.push(awd ? ['🛞','Rough roads or hills point to AWD, which is offered on the higher-spec variants of both powertrains.']
+                 : ['🛤️','Smooth roads mean you can skip AWD and keep your budget for features.']);
+    why.push(['🤖','Every Sorento carries the real-time generative AI assistant, dual 12.3-inch screens and 10 airbags.']);
+
+    var notes='';
+    if(b<29.49) notes+='<div class="note">Your budget sits below the hybrid’s ₹29.49 lakh starting price, so hybrid options rank lower. Nudge the budget up a little to see them climb.</div>';
+    if(tr!=='smooth' && b<31) notes+='<div class="note">AWD comes on higher-spec variants, so those options are marked down at your budget. Expect to stretch slightly if you want AWD.</div>';
+
+    var cards=top.map(function(c,i){
+      return '<div class="pc'+(i===0?' first':'')+'" style="animation-delay:'+(0.25+i*0.15)+'s"><div class="rk">#'+(i+1)+(i===0?' · Best match':'')+'</div>'+
+        '<div class="pt">'+powerName(c)+' · '+(c.awd?'AWD':'2WD')+'</div><div class="ps">'+seatLabel(c.seatKey)+' · '+tierFor(c)+' tier · from ₹'+c.start.toFixed(2)+' lakh*</div>'+
+        '<div class="pm"><span style="width:'+c.match+'%"></span></div><div class="pp">'+c.match+'% match</div>'+
+        '<ul>'+lines(c).map(function(x){ return '<li'+(x[1]?' class="'+x[1]+'"':'')+'>'+x[0]+'</li>'; }).join('')+'</ul></div>';
+    }).join('');
+
+    var wh='<div class="result"><div class="rtop"><div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="86" fill="none" stroke-width="12"/><circle class="fg" id="arc" cx="100" cy="100" r="86" fill="none" stroke-width="12" stroke-dasharray="540.4" stroke-dashoffset="540.4"/></svg><div class="num"><b id="pct">0%</b><span>Match</span></div></div>'+
+      '<div><div class="stepno">Your best match</div><div class="rtitle"><em>'+powerName(best)+'</em>, '+(awd?'AWD':'2WD')+',<br>'+seats+'</div>'+
+      '<div class="chips"><span class="chip">'+tier+'-tier variants</span><span class="chip">From ₹'+from+' lakh*</span><span class="chip">Budget ₹'+(b%1?b.toFixed(1):b)+' lakh</span></div></div></div>'+
+      notes+
+      '<div class="stepno" style="margin:4px 0 12px">Your top 3 Sorento picks</div><div class="top3">'+cards+'</div>'+
+      '<div class="stepno" style="margin:24px 0 10px">Why #1 fits you</div>'+
+      '<div class="why">'+why.map(function(w){return '<div><span>'+w[0]+'</span><span>'+w[1]+'</span></div>';}).join('')+'</div>'+
+      '<div class="actions"><button class="btn" id="book">Book my test drive →</button><button class="btn ghost" id="again">Start over</button></div></div>';
+    card.innerHTML=wh;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      document.getElementById('arc').style.strokeDashoffset = 540.4*(1-match/100);
+    });});
+    var pctEl=document.getElementById('pct'), t0=null;
+    (function tick(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1500,1); pctEl.textContent=Math.round(match*(1-Math.pow(1-p,3)))+'%'; if(p<1)requestAnimationFrame(tick); })(performance.now());
+    document.getElementById('again').onclick=function(){ ans={}; cur=0; render(); };
+    document.getElementById('book').onclick=function(){ form({power:power,awd:awd,seats:seats,tier:tier}); };
+    card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+
+  function form(sel){
+    var summary=(sel.power==='hybrid'?'Strong Hybrid':'Diesel')+' · '+(sel.awd?'AWD':'2WD')+' · '+sel.seats;
+    card.innerHTML='<div class="enter"><div class="stepno">Test drive</div><h3 class="q">Feel it before you decide.</h3><p class="qsub">Your match: '+summary+'. Leave your details and we\u2019ll line up a test drive. (Demo form: nothing is sent.)</p>'+
+      '<form id="f" novalidate><div class="row"><div><label for="n">Name</label><input id="n" type="text" autocomplete="name"></div>'+
+      '<div><label for="p">Mobile</label><input id="p" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div></div>'+
+      '<div class="row"><div><label for="c">City</label><select id="c"><option value="">Choose city</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Other</option></select></div>'+
+      '<div><label for="w">Preferred time</label><select id="w"><option>This week</option><option>Next week</option><option>Weekend</option></select></div></div>'+
+      '<div class="err" id="e"></div><div class="actions"><button class="btn" type="submit">Book my test drive</button><button class="btn ghost" type="button" id="bk">Back to result</button></div></form></div>';
+    document.getElementById('bk').onclick=result;
+    document.getElementById('f').onsubmit=function(ev){
+      ev.preventDefault();
+      var n=document.getElementById('n').value.trim(), p=document.getElementById('p').value.trim(), c=document.getElementById('c').value, e=document.getElementById('e');
+      if(n.length<2){ e.textContent='Please enter your name.'; return; }
+      if(!/^[6-9]\d{9}$/.test(p)){ e.textContent='Enter a valid 10-digit Indian mobile number.'; return; }
+      if(!c){ e.textContent='Please choose your city.'; return; }
+      card.innerHTML='<div class="thanks enter"><svg class="check" viewBox="0 0 90 90"><circle cx="45" cy="45" r="41"/><path d="M26 47l14 14 25-30"/></svg><h3>You\u2019re on the list, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'.</h3><p>Your '+summary+' test drive request for '+c+' is noted. In a real campaign, a Kia expert would call you within 24 hours.</p><button class="btn ghost" id="redo">Find another match</button></div>';
+      document.getElementById('redo').onclick=function(){ ans={}; cur=0; render(); };
+      boost(7,2400); confetti();
+    };
+  }
+
+  /* ---------- confetti ---------- */
+  function confetti(){
+    if(reduce) return;
+    var cv=document.getElementById('confetti'), c=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight;
+    var ps=[],cols=['#BB162B','#e0243b','#5aaee6','#ffffff'];
+    for(var i=0;i<140;i++) ps.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:3+Math.random()*5,c:cols[i%4],a:Math.random()*6});
+    var f=0;
+    (function run(){
+      c.clearRect(0,0,cv.width,cv.height);
+      ps.forEach(function(p){ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.a+=.2; c.save(); c.translate(p.x,p.y); c.rotate(p.a); c.fillStyle=p.c; c.fillRect(-p.r,-p.r/2,p.r*2,p.r); c.restore(); });
+      if(++f<150) requestAnimationFrame(run); else c.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+
+  render();
+  addEventListener('resize',function(){ progress(cur); });
+})();
+</script>
+</body>
+</html>
